@@ -1,0 +1,6 @@
+{
+  "name": "DeJahresCue — Germany Year-End Tax Check",
+  "description": "100% client-side Germany year-end tax check (Jahresend-Steuer-Check) for Werbungskosten & Pauschbetrag, Verlustverrechnung, and Altersvorsorge before year-end bank cut-off.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
