@@ -1,5 +1,5 @@
 import { DEFAULT_INPUTS, DeJahresInputs, DeJahresResult, FilingMode, Steuerklasse } from './deJahresEngine';
-import { CANONICAL_ORIGIN, LangCode, isSupportedLang } from './seoConfig';
+import { CANONICAL_ORIGIN, LangCode, getCanonicalUrlForLang, isSupportedLang } from './seoConfig';
 
 const STORAGE_STATE_KEY = 'dejahrescue_state_v1';
 const STORAGE_LANG_KEY = 'dejahrescue_lang_v1';
@@ -134,7 +134,7 @@ export function parseShareHash(hash: string): { inputs: DeJahresInputs; lang?: L
 }
 
 export function buildCanonicalShareUrl(inputs: DeJahresInputs, lang: LangCode): string {
-  const base = lang === 'en' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+  const base = getCanonicalUrlForLang(lang);
   return `${base}${encodeShareHash(inputs, lang)}`;
 }
 

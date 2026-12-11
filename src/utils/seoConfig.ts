@@ -1,4 +1,5 @@
-export const CANONICAL_ORIGIN = 'https://dejahrescue.bastelar.com';
+export const MAIN_DOMAIN_URL = 'https://bastelar.com/';
+export const CANONICAL_ORIGIN = 'https://bastelar.com/de/jahresend-steuer-check/';
 
 export const SUPPORTED_LANGS = [
   'en',
@@ -29,7 +30,7 @@ export const LANG_LABELS: Record<LangCode, { native: string; code: string; rtl?:
 };
 
 export function getCanonicalUrlForLang(lang: LangCode): string {
-  return lang === 'en' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}/?lang=${lang}`;
+  return lang === 'en' ? CANONICAL_ORIGIN : `${CANONICAL_ORIGIN}?lang=${lang}`;
 }
 
 export function isSupportedLang(value: string | null | undefined): value is LangCode {

@@ -29,6 +29,7 @@ import {
   CANONICAL_ORIGIN,
   LANG_LABELS,
   LangCode,
+  MAIN_DOMAIN_URL,
   SUPPORTED_LANGS,
   getCanonicalUrlForLang,
 } from './utils/seoConfig';
@@ -104,8 +105,10 @@ export default function App() {
       '@graph': [
         {
           '@type': 'WebApplication',
-          name: 'DeJahresCue',
+          '@id': `${canonicalUrl}#webapp`,
           url: canonicalUrl,
+          mainEntityOfPage: canonicalUrl,
+          name: 'DeJahresCue',
           inLanguage: lang,
           applicationCategory: 'FinanceApplication',
           operatingSystem: 'All',
@@ -117,12 +120,15 @@ export default function App() {
           },
           publisher: {
             '@type': 'Organization',
-            name: 'DeJahresCue',
-            url: CANONICAL_ORIGIN,
+            name: 'Bastelar',
+            url: MAIN_DOMAIN_URL,
           },
         },
         {
           '@type': 'HowTo',
+          '@id': `${canonicalUrl}#howto`,
+          url: canonicalUrl,
+          mainEntityOfPage: canonicalUrl,
           name: t.heroTitle,
           description: t.heroSubtitle,
           step: [
@@ -133,6 +139,9 @@ export default function App() {
         },
         {
           '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          url: canonicalUrl,
+          mainEntityOfPage: canonicalUrl,
           mainEntity: t.faqs.map((f) => ({
             '@type': 'Question',
             name: f.q,
