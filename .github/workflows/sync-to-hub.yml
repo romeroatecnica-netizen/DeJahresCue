@@ -9,7 +9,7 @@ jobs:
   build-and-sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout AngestelltVsSelbstCue
+      - name: Checkout DeJahresCue
         uses: actions/checkout@v4
 
       - name: Setup Node
@@ -31,7 +31,7 @@ jobs:
 
       - name: Sync build into target folder
         run: |
-          TARGET_DIR="hub-repo/de/angestelltvsselbstcue"
+          TARGET_DIR="hub-repo/de/dejahrescue"
           rm -rf "$TARGET_DIR"
           mkdir -p "$TARGET_DIR"
           cp -r dist/* "$TARGET_DIR/"
@@ -45,6 +45,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to sync"
           else
-            git commit -m "Sync angestelltvsselbstcue build"
+            git commit -m "Sync dejahrescue build"
             git push
           fi
