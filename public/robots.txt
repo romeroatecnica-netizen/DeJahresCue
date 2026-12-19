@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bastelar.com/sitemap.xml
-
+Sitemap: https://bastelar.com/de/dejahrescue/sitemap.xml

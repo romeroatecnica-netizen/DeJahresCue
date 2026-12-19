@@ -2,11 +2,14 @@ import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { TranslationBundle } from '../i18n';
 
+import { CatalogAndTrustCopy } from '../i18n/catalogAndTrust';
+
 interface SeoEditorialAndFaqProps {
   t: TranslationBundle;
+  copy: CatalogAndTrustCopy;
 }
 
-export const SeoEditorialAndFaq: React.FC<SeoEditorialAndFaqProps> = ({ t }) => {
+export const SeoEditorialAndFaq: React.FC<SeoEditorialAndFaqProps> = ({ t, copy }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
@@ -30,6 +33,25 @@ export const SeoEditorialAndFaq: React.FC<SeoEditorialAndFaqProps> = ({ t }) => 
 
         <hr className="border-slate-100" />
 
+        {/* Step-by-step walkthrough */}
+        <div className="space-y-3">
+          <h2 className="text-xl font-bold text-slate-900 font-display text-balance">
+            {copy.guideStepsTitle}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            {copy.guideSteps.map((step) => (
+              <div key={step.title} className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                <h3 className="text-sm font-semibold text-slate-900 font-display mb-1.5">
+                  {step.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">{step.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <hr className="border-slate-100" />
+
         <div className="space-y-2.5">
           <h2 className="text-xl font-bold text-slate-900 font-display text-balance">
             {t.seoH2_2}
@@ -43,6 +65,25 @@ export const SeoEditorialAndFaq: React.FC<SeoEditorialAndFaqProps> = ({ t }) => 
           <p className="text-sm sm:text-[15px] leading-relaxed text-slate-600 max-w-4xl">
             {t.seoP2_2}
           </p>
+        </div>
+
+        <hr className="border-slate-100" />
+
+        {/* Practical Concrete Examples */}
+        <div className="space-y-3">
+          <h2 className="text-xl font-bold text-slate-900 font-display text-balance">
+            {copy.guideExamplesTitle}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+            {copy.guideExamples.map((ex) => (
+              <div key={ex.title} className="bg-slate-50 border border-slate-200 rounded-lg p-4">
+                <h3 className="text-sm font-semibold text-slate-900 font-display mb-1.5">
+                  {ex.title}
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">{ex.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
         <hr className="border-slate-100" />

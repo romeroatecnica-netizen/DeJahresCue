@@ -12,11 +12,15 @@ import {
   Upload,
 } from 'lucide-react';
 import { BeforeAfterComparison } from './components/BeforeAfterComparison';
+import { ConditionalPrivacyBanner } from './components/ConditionalPrivacyBanner';
 import { DeJahresCueSvg } from './components/DeJahresCueSvg';
 import { ItemsThresholdsTable } from './components/ItemsThresholdsTable';
+import { RelatedTools } from './components/RelatedTools';
 import { SeoEditorialAndFaq } from './components/SeoEditorialAndFaq';
+import { TrustAndLegalSection } from './components/TrustAndLegalSection';
 import { YearEndTaxChart } from './components/YearEndTaxChart';
 import { TRANSLATIONS } from './i18n';
+import { CATALOG_AND_TRUST } from './i18n/catalogAndTrust';
 import {
   DEFAULT_INPUTS,
   DeJahresInputs,
@@ -27,9 +31,11 @@ import {
 } from './utils/deJahresEngine';
 import {
   CANONICAL_ORIGIN,
+  CONTACT_EMAIL,
   LANG_LABELS,
   LangCode,
   MAIN_DOMAIN_URL,
+  PRIVACY_URL,
   SUPPORTED_LANGS,
   getCanonicalUrlForLang,
 } from './utils/seoConfig';
@@ -66,6 +72,7 @@ export default function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const t = TRANSLATIONS[lang];
+  const trustCopy = CATALOG_AND_TRUST[lang];
   const isRtl = Boolean(LANG_LABELS[lang].rtl);
   const result = useMemo(() => calculateDeJahresCheck(inputs), [inputs]);
 
@@ -120,7 +127,7 @@ export default function App() {
           },
           publisher: {
             '@type': 'Organization',
-            name: 'Bastelar',
+            name: 'Bastelar Digital',
             url: MAIN_DOMAIN_URL,
           },
         },
@@ -241,19 +248,28 @@ export default function App() {
     <div dir={isRtl ? 'rtl' : 'ltr'} className="min-h-screen bg-[#F8FAFC] text-slate-900">
       {/* Top Bar Contract: 3 zones (wordmark — single-line nav links — language + primary Print A4 CTA) */}
       <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 print:hidden">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
-          {/* Zone 1: Single text element wordmark */}
-          <a
-            href="#calculator"
-            className="text-lg font-extrabold tracking-tight text-[#1E40AF] font-display whitespace-nowrap shrink-0"
-          >
-            DeJahresCue
-          </a>
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-8">
+          {/* Zone 1: Brand + real <a href="https://bastelar.com/"> catalog return link (visible on mobile & desktop) */}
+          <div className="flex items-center gap-3 min-w-0 shrink-0">
+            <a
+              href={MAIN_DOMAIN_URL}
+              className="text-xs font-medium text-slate-600 hover:text-[#1E40AF] underline-offset-4 hover:underline whitespace-nowrap shrink-0 transition-colors"
+            >
+              {trustCopy.backToCatalog}
+            </a>
+            <span className="text-slate-300 select-none" aria-hidden="true">|</span>
+            <a
+              href="#simulator"
+              className="text-base sm:text-lg font-extrabold tracking-tight text-[#1E40AF] font-display whitespace-nowrap shrink-0"
+            >
+              DeJahresCue
+            </a>
+          </div>
 
           {/* Zone 2: 4 concise single-line nav links */}
           <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
             <a
-              href="#calculator"
+              href="#simulator"
               className="hover:text-slate-900 hover:underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
             >
               {t.navCalculator}
@@ -338,7 +354,7 @@ export default function App() {
 
       <main className="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
         {/* Hero Header + 1-Click Presets (hidden on print) */}
-        <section id="calculator" className="print:hidden space-y-4">
+        <section id="simulator" className="print:hidden space-y-4">
           <div className="max-w-4xl space-y-2">
             <p className="text-xs font-medium text-slate-500">{t.heroKicker}</p>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 font-display text-balance">
@@ -837,30 +853,53 @@ export default function App() {
           </section>
         )}
 
-        {/* Editorial SEO Guide, Interactive FAQ & Transparent Educational Disclaimer */}
-        <SeoEditorialAndFaq t={t} />
+        {/* Editorial SEO Guide, Step-by-Step, Practical Examples, Interactive FAQ & Disclaimer */}
+        <SeoEditorialAndFaq t={t} copy={trustCopy} />
+
+        {/* Related Tools in bastelar.com (3-4 canonical links visible in initial DOM) */}
+        <RelatedTools copy={trustCopy} />
+
+        {/* About Us, Privacy Policy, Cookies / Local Storage, Legal Notice & Contact (visible in initial DOM) */}
+        <TrustAndLegalSection copy={trustCopy} />
       </main>
 
-      {/* Clean Minimal Footer (hidden in print) */}
+      {/* Footer with 1-click access to matrix, clean Privacy URL, Cookies, Legal Notice, Contact, and About Us */}
       <footer className="border-t border-slate-200 bg-white mt-12 py-6 print:hidden">
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <span>DeJahresCue · {CANONICAL_ORIGIN}</span>
-          <div className="flex items-center gap-4">
-            <a href="#calculator" className="hover:text-slate-800 transition-colors">
-              {t.navCalculator}
+        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span className="font-semibold text-slate-800">DeJahresCue</span>
+            <span aria-hidden="true">·</span>
+            <a href={MAIN_DOMAIN_URL} className="hover:text-[#1E40AF] transition-colors">
+              {trustCopy.footerCatalog}
             </a>
-            <a href="#comparison" className="hover:text-slate-800 transition-colors">
-              {t.navComparison}
-            </a>
-            <a href="#thresholds" className="hover:text-slate-800 transition-colors">
-              {t.navThresholds}
-            </a>
-            <a href="#guide" className="hover:text-slate-800 transition-colors">
-              {t.navGuide}
-            </a>
+            <span aria-hidden="true">·</span>
+            <span className="text-slate-500">{CANONICAL_ORIGIN}</span>
           </div>
+          <nav className="flex flex-wrap items-center justify-center gap-4">
+            <a href={PRIVACY_URL} className="hover:text-[#1E40AF] transition-colors whitespace-nowrap">
+              {trustCopy.footerPrivacy}
+            </a>
+            <a href="#cookies-policy" className="hover:text-[#1E40AF] transition-colors whitespace-nowrap">
+              {trustCopy.footerCookies}
+            </a>
+            <a href="#legal-notice" className="hover:text-[#1E40AF] transition-colors whitespace-nowrap">
+              {trustCopy.footerLegal}
+            </a>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="hover:text-[#1E40AF] transition-colors whitespace-nowrap"
+            >
+              {trustCopy.footerContact}
+            </a>
+            <a href="#about-us" className="hover:text-[#1E40AF] transition-colors whitespace-nowrap">
+              {trustCopy.footerAbout}
+            </a>
+          </nav>
         </div>
       </footer>
+
+      {/* Conditional privacy/cookies banner (does NOT render without non-technical tracking) */}
+      <ConditionalPrivacyBanner copy={trustCopy} />
     </div>
   );
 }

@@ -9,7 +9,7 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
     heroTitle: 'فحص ضرائب نهاية العام في ألمانيا قبل الإغلاق البنكي',
     heroSubtitle:
       'تحقق مما إذا كانت نفقات العمل Werbungskosten تتجاوز الحد الجزافي Pauschbetrag، ونمذج مقاصة خسائر الأسهم والأصول الأخرى أمام Sparer-Pauschbetrag، وقس الأثر الصافي لمساهمات التقاعد Altersvorsorge قبل 31 ديسمبر.',
-    navCalculator: 'الحاسبة',
+    navCalculator: 'المحاكي',
     navComparison: 'قبل / بعد',
     navThresholds: 'البنود والحدود',
     navGuide: 'الدليل والأسئلة',
@@ -182,13 +182,13 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
       },
       {
         q: 'هل يتم إرسال أي بيانات إلى خوادم خارجية؟',
-        a: 'لا، يعمل التطبيق 100% داخل متصفحك بدون خادم أو ذكاء اصطناعي.',
+        a: 'لا، يعمل التطبيق 100% داخل متصفحك بدون خادم أو واجهات خارجية.',
       },
     ],
 
     disclaimerTitle: 'إشعار تعليمي شفاف',
     disclaimerBody:
-      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or external API calls.',
   },
 
   hi: {
@@ -199,7 +199,7 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
     heroTitle: 'बैंक कट-ऑफ से पहले जर्मनी वर्ष-अंत टैक्स जांच',
     heroSubtitle:
       'जांचें कि क्या आपके Werbungskosten Pauschbetrag से अधिक हैं, इक्विटी बनाम सामान्य पूंजी Verlustverrechnung का मॉडल बनाएं, और 31 दिसंबर से पहले Altersvorsorge योगदान का शुद्ध कर लाभ देखें।',
-    navCalculator: 'कैलकुलेटर',
+    navCalculator: 'सिम्युलेटर',
     navComparison: 'पहले / बाद में',
     navThresholds: 'मदें और सीमाएं',
     navGuide: 'गाइड और FAQ',
@@ -372,24 +372,24 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
       },
       {
         q: 'क्या कोई डेटा सर्वर पर भेजा जाता है?',
-        a: 'नहीं, यह टूल 100% आपके ब्राउज़र में बिना सर्वर के चलता है।',
+        a: 'नहीं, यह टूल 100% आपके ब्राउज़र में बिना किसी सर्वर या बाहरी API के चलता है।',
       },
     ],
 
     disclaimerTitle: 'पारदर्शी शैक्षिक सूचना',
     disclaimerBody:
-      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or external API calls.',
   },
 
   ru: {
     metaTitle: 'DeJahresCue — Налоговый чек-ап конца года в Германии (Werbungskosten, Verlustverrechnung и Altersvorsorge)',
     metaDescription:
-      '100% локальный налоговый калькулятор закрытия года в Германии: Werbungskosten против Pauschbetrag, зачёт убытков Verlustverrechnung и взносы Altersvorsorge до банковского cut-off с CSV, JSON и печатью A4.',
+      '100% локальный налоговый симулятор закрытия года в Германии: Werbungskosten против Pauschbetrag, зачёт убытков Verlustverrechnung и взносы Altersvorsorge до банковского cut-off с CSV, JSON и печатью A4.',
     heroKicker: 'Налоговый чек-ап Германии · EStG § 9a / § 20 / § 10 · 100% в браузере',
     heroTitle: 'Налоговая проверка конца года в Германии до закрытия банков',
     heroSubtitle:
       'Проверьте превышение Werbungskosten над Pauschbetrag, смоделируйте зачёт убытков (Verlustverrechnung) с учётом Sparer-Pauschbetrag и оцените чистую выгоду взносов Altersvorsorge до 31 декабря.',
-    navCalculator: 'Калькулятор',
+    navCalculator: 'Симулятор',
     navComparison: 'До / После',
     navThresholds: 'Статьи и пороги',
     navGuide: 'Гайд и FAQ',
@@ -568,7 +568,7 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
 
     disclaimerTitle: 'Прозрачное образовательное уведомление',
     disclaimerBody:
-      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or external API calls.',
   },
 
   zh: {
@@ -752,13 +752,13 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
       },
       {
         q: '会有任何数据上传到服务器吗？',
-        a: '不会，本工具 100% 在浏览器本地运行，无后端及 AI 接口调用。',
+        a: '不会，本工具 100% 在浏览器本地运行，无后端及外部接口调用。',
       },
     ],
 
     disclaimerTitle: '透明教育声明',
     disclaimerBody:
-      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or external API calls.',
   },
 
   ja: {
@@ -942,12 +942,12 @@ export const TRANSLATIONS_PART_2: Record<'ar' | 'hi' | 'ru' | 'zh' | 'ja', Trans
       },
       {
         q: '個人データや税務データはサーバーに送信されますか？',
-        a: 'いいえ、本ツールはサーバー通信やAI APIを一切使わずブラウザ内のみで動作します。',
+        a: 'いいえ、本ツールはサーバー通信や外部APIを一切使わずブラウザ内のみで動作します。',
       },
     ],
 
     disclaimerTitle: '透明性に関する教育目的の注記',
     disclaimerBody:
-      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or AI API calls.',
+      '100% client-side Germany year-end tax check (Jahresend-Steuer-Check) modeling annual income, Steuerklasse or filing status, accumulated & planned deductible expenses (Werbungskosten), standard lump-sum threshold (Pauschbetrag), capital gains & losses by asset class (Verlustverrechnung & Sparer-Pauschbetrag), retirement/pension top-ups (Altersvorsorge) before year-end bank cut-off, before/after comparison, items & thresholds table, SVG chart, CSV/JSON export, shareable links, and clean A4 summary sheet. Educational tax-planning utility only — German income tax rules (EStG), Steuerklasse withholding vs. annual assessment, lump-sum thresholds (Pauschbetrag / Sparer-Pauschbetrag), loss-offset buckets (Verlustverrechnung), and retirement deduction limits depend on legislation and individual facts; verify exact filings with a German Steuerberater or tax advisor. Never enter Steuer-ID, Steuernummer, real names, exact addresses, IBAN/bank details, or login credentials. All scenarios, notes, and shared links run locally in your browser without a backend or external API calls.',
   },
 };
